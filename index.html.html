@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnglishWima | Curso Básico de Inglês Online (3 Meses • R$ 129,90/mês)</title>
+
+    <!-- Tipografia display expressiva estilo Doublebass + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lilita+One&family=Montserrat:wght@600;700;800;900&family=Oswald:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                        doublebass: ['Doublebass', 'Lilita One', 'Anton', 'Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        wima: {
+                            white: '#FFFFFF',
+                            offwhite: '#F8FAFC',
+                            red: '#EA1D25',
+                            redDark: '#C81018',
+                            royal: '#1D00A8',
+                            navy: '#10006B',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'floatSlow 6s ease-in-out infinite',
+                        'float-medium': 'floatMedium 4.6s ease-in-out infinite',
+                        'pulse-arrows': 'pulseArrows 2.1s ease-in-out infinite',
+                        'pulse-cta': 'pulseCta 2.2s infinite',
+                        'impact-wiggle': 'impactWiggle 3.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(-1deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(1deg)' },
+                        },
+                        floatMedium: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-9px)' },
+                        },
+                        pulseArrows: {
+                            '0%, 100%': { transform: 'translateX(0px)', opacity: '0.85' },
+                            '50%': { transform: 'translateX(10px)', opacity: '1' },
+                        },
+                        pulseCta: {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(234, 29, 37, 0.42)' },
+                            '50%': { boxShadow: '0 0 0 14px rgba(234, 29, 37, 0)' },
+                        },
+                        impactWiggle: {
+                            '0%, 100%': { transform: 'rotate(-2.5deg) scale(1)' },
+                            '50%': { transform: 'rotate(-1deg) scale(1.03)' },
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* =========================================================
+           ESTILOS VISUAIS BASE — FUNDO BRANCO PREDOMINANTE + DOUBLEBASS
+        ========================================================= */
+        body {
+            overflow-x: hidden;
+            background-color: #FFFFFF;
+            color: #10006B;
+        }
+
+        /* Estilo tipográfico Doublebass: caixa alta, pesado, condensado e expressivo */
+        .font-doublebass-clean {
+            font-family: 'Doublebass', 'Lilita One', 'Anton', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .font-doublebass-slant {
+            font-family: 'Doublebass', 'Lilita One', 'Anton', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            transform: rotate(-3deg) skewX(-2deg);
+            display: inline-block;
+        }
+
+        /* Fundo branco com textura de grade sutil e halos suaves em vermelho e azul royal */
+        .wima-white-grid {
+            background-color: #FFFFFF;
+            background-image:
+                radial-gradient(circle at 86% 14%, rgba(234, 29, 37, 0.065) 0%, transparent 42%),
+                radial-gradient(circle at 12% 82%, rgba(29, 0, 168, 0.065) 0%, transparent 44%),
+                linear-gradient(to right, rgba(16, 0, 107, 0.032) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(16, 0, 107, 0.032) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Sombras sólidas gráficas para destaque sobre o branco */
+        .hard-shadow-blue {
+            box-shadow: 6px 6px 0px #1D00A8;
+        }
+        .hard-shadow-red {
+            box-shadow: 6px 6px 0px #EA1D25;
+        }
+        .hard-shadow-navy {
+            box-shadow: 8px 8px 0px #10006B;
+        }
+
+        /* Cursor do efeito typewriter */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #EA1D25;
+            animation: blinkCursor 0.8s infinite;
+            margin-left: 4px;
+        }
+
+        @keyframes blinkCursor {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Revelação suave durante a rolagem */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.08s; }
+        .reveal-delay-2 { transition-delay: 0.16s; }
+        .reveal-delay-3 { transition-delay: 0.24s; }
+        .reveal-delay-4 { transition-delay: 0.32s; }
+
+        /* Elevação animada de cartões */
+        .wima-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+
+        .wima-card:hover {
+            transform: translate(-3px, -6px);
+            box-shadow: 10px 10px 0px #EA1D25;
+        }
+
+        /* Navbar ao rolar a página */
+        .navbar-scrolled {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 2px solid rgba(29, 0, 168, 0.14);
+            box-shadow: 0 10px 25px -5px rgba(16, 0, 107, 0.08);
+        }
+
+        /* Transição suave para conteúdos dinâmicos */
+        .panel-animate {
+            animation: panelPop 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes panelPop {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Canvas de celebração com confetes */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-wima-red selection:text-white">
+
+    <!-- Canvas de confetes na paleta EnglishWima -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- =========================================================
+         1. CABEÇALHO FIXO COM LOGO ENGLISH WIMA, LINKS E CTA
+    ========================================================= -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3.5 px-4 sm:px-8 bg-white/90 backdrop-blur-md border-b border-slate-100">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+
+            <!-- Logotipo Vetorial Oficial: ENGLISH / WIMA em duas linhas escalonadas em vermelho (#EA1D25) -->
+            <a href="#inicio" class="flex items-center gap-3 group focus:outline-none shrink-0" aria-label="EnglishWima - Início">
+                <svg class="h-11 sm:h-12 w-auto transform group-hover:scale-105 transition-transform" viewBox="0 0 250 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="#EA1D25">
+                        <path d="M12 10H38V17H21V24H35V31H21V39H39V46H12V10Z" transform="rotate(-1.5 25 28)"/>
+                        <path d="M43 11H51L64 31V10H72V47H64L51 26V47H43V11Z" transform="rotate(1 57 28)"/>
+                        <path d="M98 10C103 10 107 12 109 15L103 20C101 18 99 17 97 17C91 17 87 21 87 28C87 35 91 39 97 39C101 39 103 37 104 34H96V27H112V46H105L104 42C102 45 99 47 95 47C85 47 78 39 78 28C78 17 86 10 98 10Z" transform="rotate(-1 95 28)"/>
+                        <path d="M117 9H126V39H142V46H117V9Z" transform="rotate(1.5 129 28)"/>
+                        <path d="M146 10H155V46H146V10Z" transform="rotate(-1 150 28)"/>
+                        <path d="M174 10C180 10 185 12 188 15L182 21C180 19 177 17 174 17C170 17 168 19 168 21C168 23 170 24 176 26C184 28 189 31 189 37C189 43 183 47 174 47C167 47 162 45 159 41L165 35C167 38 171 40 175 40C178 40 180 38 180 36C180 34 178 33 172 31C164 29 160 26 160 20C160 14 166 10 174 10Z" transform="rotate(1 174 28)"/>
+                        <path d="M194 10H203V24H217V10H226V46H217V31H203V46H194V10Z" transform="rotate(-1.5 210 28)"/>
+                    </g>
+                    <g fill="#EA1D25">
+                        <path d="M68 52H77L82 75L88 53H95L101 75L106 52H115L106 89H98L91.5 67L85 89H77L68 52Z" transform="rotate(-1 91 70)"/>
+                        <path d="M120 53H129V88H120V53Z" transform="rotate(1.5 124 70)"/>
+                        <path d="M135 53H144L153 71L162 53H171V88H162V67L153 83L144 67V88H135V53Z" transform="rotate(-1 153 70)"/>
+                        <path d="M189 52H198L211 88H202L199.5 80H187.5L185 88H176L189 52ZM190 73H197L193.5 61L190 73Z" transform="rotate(1 193 70)"/>
+                    </g>
+                </svg>
+
+                <span class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-wima-royal text-white font-montserrat font-extrabold text-[10px] uppercase tracking-wider shadow-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    Campanha até 27/01 • 18% OFF
+                </span>
+            </a>
+
+            <!-- Links de Navegação -->
+            <nav class="hidden lg:flex items-center gap-6 font-montserrat font-extrabold text-sm text-wima-navy">
+                <a href="#turmas" class="hover:text-wima-red transition-colors py-2">As 2 Turmas</a>
+                <a href="#curso-basico" class="hover:text-wima-red transition-colors py-2">Curso Básico (3 Meses)</a>
+                <a href="#nivelamento" class="hover:text-wima-red transition-colors py-2 flex items-center gap-1.5">
+                    <span>Teste de Nível</span>
+                    <span class="px-2 py-0.5 text-[10px] font-black bg-wima-red text-white rounded-full">1 MIN</span>
+                </a>
+                <a href="#depoimentos" class="hover:text-wima-red transition-colors py-2">Depoimentos</a>
+                <a href="#inscricao" class="hover:text-wima-red transition-colors py-2">Contato</a>
+            </nav>
+
+            <!-- Botão de Inscrição + Menu Mobile -->
+            <div class="flex items-center gap-3">
+                <a href="https://www.asaas.com/000/c/sonv4vkf10ypb5h5" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-doublebass-clean text-base sm:text-lg tracking-wider text-white bg-wima-red hover:bg-wima-royal shadow-md transform hover:-translate-y-0.5 transition-all">
+                    <span>GARANTIR VAGA • R$ 129,90</span>
+                </a>
+
+                <button id="mobile-menu-btn" aria-label="Abrir menu de navegação" class="lg:hidden p-2.5 rounded-xl bg-wima-royal text-white hover:bg-wima-red transition-colors focus:outline-none">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-3 mx-auto max-w-7xl rounded-2xl bg-white border-2 border-wima-royal p-5 shadow-2xl">
+            <div class="flex flex-col space-y-2 text-wima-navy font-montserrat font-extrabold">
+                <a href="#turmas" class="mobile-link px-4 py-3 rounded-xl hover:bg-indigo-50 hover:text-wima-royal transition-colors">As 2 Turmas (Fev/2027)</a>
+                <a href="#curso-basico" class="mobile-link px-4 py-3 rounded-xl hover:bg-indigo-50 hover:text-wima-royal transition-colors">Curso Básico • 3 Meses • PIX/Boleto</a>
+                <a href="#nivelamento" class="mobile-link px-4 py-3 rounded-xl hover:bg-indigo-50 hover:text-wima-royal transition-colors flex items-center justify-between">
+                    <span>Teste Rápido de Nível</span>
+                    <span class="px-2.5 py-0.5 text-xs font-black bg-wima-red text-white rounded-full">1 MIN</span>
+                </a>
+                <a href="#depoimentos" class="mobile-link px-4 py-3 rounded-xl hover:bg-indigo-50 hover:text-wima-royal transition-colors">Depoimentos</a>
+                <a href="#inscricao" class="mobile-link px-4 py-3 rounded-xl hover:bg-indigo-50 hover:text-wima-royal transition-colors">Contato & Inscrição</a>
+                <a href="https://www.asaas.com/000/c/sonv4vkf10ypb5h5" target="_blank" rel="noopener noreferrer" class="mobile-link mt-2 flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-doublebass-clean text-xl tracking-wider text-white bg-wima-red hover:bg-wima-royal shadow-lg">
+                    <span>GARANTIR VAGA • R$ 129,90/MÊS</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         2. HERO ANIMADO COM CAMPANHA ATÉ 27/01, OFERTA, DUAS TURMAS
+            E SIMULADOR INTERATIVO DE AULA AO VIVO NO GOOGLE MEET
+    ========================================================= -->
+    <section id="inicio" class="relative wima-white-grid pt-28 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden border-b-2 border-slate-100">
+
+        <!-- Setas '>>>>' vazadas e pulsantes em vermelho e azul royal -->
+        <div class="absolute top-24 right-4 sm:right-12 lg:right-20 animate-pulse-arrows pointer-events-none select-none">
+            <svg class="w-28 sm:w-40 h-12" viewBox="0 0 160 44" fill="none">
+                <path d="M4 4L22 22L4 40H14L32 22L14 4H4Z" stroke="#EA1D25" stroke-width="2.5"/>
+                <path d="M42 4L60 22L42 40H52L70 22L52 4H42Z" stroke="#EA1D25" stroke-width="2.5"/>
+                <path d="M80 4L98 22L80 40H90L108 22L90 4H80Z" stroke="#1D00A8" stroke-width="2.5"/>
+                <path d="M118 4L136 22L118 40H128L146 22L128 4H118Z" stroke="#1D00A8" stroke-width="2.5"/>
+            </svg>
+        </div>
+
+        <!-- Grade decorativa de 'X' flutuantes -->
+        <div class="hidden sm:grid grid-cols-2 gap-3.5 absolute bottom-16 left-5 lg:left-10 animate-float-slow pointer-events-none select-none text-wima-royal opacity-80">
+            <span class="font-montserrat font-black text-xl leading-none">✕</span>
+            <span class="font-montserrat font-black text-xl leading-none text-wima-red">✕</span>
+            <span class="font-montserrat font-black text-xl leading-none">✕</span>
+            <span class="font-montserrat font-black text-xl leading-none">✕</span>
+            <span class="font-montserrat font-black text-xl leading-none text-wima-red">✕</span>
+            <span class="font-montserrat font-black text-xl leading-none">✕</span>
+            <span class="font-montserrat font-black text-xl leading-none">✕</span>
+            <span class="font-montserrat font-black text-xl leading-none">✕</span>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+                <!-- Coluna Esquerda: Campanha, Pincelada em INGLÊS, Preço Promocional & Contador até 27/01 -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+
+                    <!-- Faixa superior de campanha e encerramento em 27/01 -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-5">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-wima-red text-white font-montserrat font-black text-xs uppercase tracking-wider shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                            Campanha Encerra Dia 27/01
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-indigo-50 border-2 border-wima-royal/25 text-wima-royal font-montserrat font-black text-xs uppercase tracking-wider">
+                            Curso Básico • 3 Meses • 100% Ao Vivo
+                        </span>
+                    </div>
+
+                    <!-- Título Principal Estilo Doublebass com pincelada azul royal atrás de INGLÊS -->
+                    <div class="mb-5 select-none relative">
+                        <!-- Linhas de impacto decorativas -->
+                        <svg class="hidden sm:block absolute -top-6 -left-6 w-12 h-12 text-wima-red pointer-events-none" viewBox="0 0 60 60" fill="none">
+                            <path d="M12 48L34 26M24 52L46 30M8 32L26 14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+
+                        <h1 class="font-doublebass-clean text-5xl sm:text-6xl lg:text-7xl text-wima-navy leading-[1.02] tracking-wide">
+                            CURSO BÁSICO DE
+                            <!-- Pincelada Azul Royal (#1D00A8) atrás de INGLÊS -->
+                            <span class="relative inline-block mx-1 transform -rotate-2">
+                                <svg class="absolute -inset-x-4 -inset-y-2 w-[calc(100%+32px)] h-[calc(100%+16px)] text-wima-royal" viewBox="0 0 320 95" fill="currentColor" preserveAspectRatio="none">
+                                    <path d="M18,22 C65,10 190,6 295,14 C312,15 318,26 304,35 C316,42 315,58 298,64 C308,72 296,84 275,83 C185,80 75,88 18,82 C4,80 2,68 14,61 C2,54 3,40 16,35 C5,29 8,24 18,22 Z"/>
+                                </svg>
+                                <span class="relative z-10 text-white px-3">INGLÊS</span>
+                            </span>
+                            <br class="hidden sm:block" />
+                            ONLINE <span class="text-wima-red underline decoration-wima-royal decoration-4 underline-offset-8">100% AO VIVO</span>
+                        </h1>
+                    </div>
+
+                    <!-- Efeito Typewriter em destaque -->
+                    <div class="mb-5">
+                        <p class="font-montserrat font-black text-base sm:text-xl uppercase tracking-tight text-wima-navy">
+                            OFERTA ATÉ 27/01:
+                            <span id="typewriter-text" class="bg-wima-royal text-white px-3 py-1 rounded-lg inline-block shadow-sm">R$ 129,90/MÊS (18% OFF)</span><span class="typewriter-cursor h-5 align-middle"></span>
+                        </p>
+                    </div>
+
+                    <!-- Box de Preço Promocional: R$ 129,90/mês durante os 3 meses (de R$ 159,90/mês — 18% OFF) + PIX ou Boleto -->
+                    <div class="bg-wima-offwhite border-2 border-wima-royal rounded-3xl p-5 sm:p-6 mb-6 hard-shadow-blue text-left">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-200">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="line-through text-slate-400 font-montserrat font-extrabold text-sm sm:text-base">
+                                        De R$ 159,90/mês
+                                    </span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-wima-red text-white font-montserrat font-black text-xs uppercase">
+                                        18% OFF
+                                    </span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-wima-royal font-montserrat font-black text-xs uppercase">
+                                        Duração: 3 Meses
+                                    </span>
+                                </div>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="font-doublebass-clean text-4xl sm:text-5xl text-wima-red leading-none">
+                                        R$ 129,90
+                                    </span>
+                                    <span class="font-montserrat font-extrabold text-sm sm:text-base text-wima-navy">
+                                        /mês durante os 3 meses
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Contador Regressivo até 27/01 -->
+                            <div class="bg-white border-2 border-wima-red rounded-2xl px-4 py-3 shrink-0">
+                                <p class="text-[10px] font-montserrat font-black uppercase tracking-wider text-wima-red mb-1.5 text-center">
+                                    Campanha encerra em 27/01
+                                </p>
+                                <div id="countdown-grid" class="grid grid-cols-4 gap-2 text-center font-montserrat">
+                                    <div class="bg-wima-offwhite rounded-lg px-2 py-1 border border-slate-200">
+                                        <span id="cd-days" class="block font-black text-sm sm:text-base text-wima-navy">00</span>
+                                        <span class="text-[9px] font-bold text-slate-500 uppercase">Dias</span>
+                                    </div>
+                                    <div class="bg-wima-offwhite rounded-lg px-2 py-1 border border-slate-200">
+                                        <span id="cd-hours" class="block font-black text-sm sm:text-base text-wima-navy">00</span>
+                                        <span class="text-[9px] font-bold text-slate-500 uppercase">Hrs</span>
+                                    </div>
+                                    <div class="bg-wima-offwhite rounded-lg px-2 py-1 border border-slate-200">
+                                        <span id="cd-mins" class="block font-black text-sm sm:text-base text-wima-navy">00</span>
+                                        <span class="text-[9px] font-bold text-slate-500 uppercase">Min</span>
+                                    </div>
+                                    <div class="bg-wima-offwhite rounded-lg px-2 py-1 border border-slate-200">
+                                        <span id="cd-secs" class="block font-black text-sm sm:text-base text-wima-red">00</span>
+                                        <span class="text-[9px] font-bold text-slate-500 uppercase">Seg</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-montserrat font-extrabold text-wima-navy">
+                            <span>💳 Pagamento mensal via <strong class="text-wima-royal">PIX</strong> ou <strong class="text-wima-red">Boleto</strong></span>
+                            <span>🎥 Google Meet • 1h de aula • 10 alunos/turma</span>
+                        </div>
+                    </div>
+
+                    <!-- Botões Principais do Hero -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="https://www.asaas.com/000/c/sonv4vkf10ypb5h5" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-doublebass-clean text-2xl tracking-wider text-white bg-wima-red hover:bg-wima-royal animate-pulse-cta transform hover:-translate-y-1 transition-all flex items-center justify-center gap-3 shadow-xl">
+                            <span>GARANTIR MINHA VAGA AGORA!</span>
+                        </a>
+
+                        <a href="#turmas" class="w-full sm:w-auto px-7 py-4 rounded-2xl font-montserrat font-extrabold text-sm sm:text-base text-wima-royal bg-white hover:bg-indigo-50 border-2 border-wima-royal hard-shadow-blue transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                            <span>Ver Turmas de Fevereiro/2027</span>
+                            <span>↓</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Simulador Interativo de Aula Ao Vivo via Google Meet + Seletor das 2 Turmas -->
+                <div class="lg:col-span-5 flex flex-col items-center relative">
+
+                    <!-- Selo Flutuante Google Meet -->
+                    <div class="hidden sm:flex items-center gap-2 absolute -top-5 -left-2 z-20 bg-white border-2 border-wima-royal px-3.5 py-2 rounded-2xl hard-shadow-red animate-bounce">
+                        <svg class="w-6 h-6" viewBox="0 0 48 48">
+                            <path fill="#00832d" d="M26 24l7-6v12z"/>
+                            <path fill="#0066da" d="M8 14v20c0 2.2 1.8 4 4 4h18v-9H15V14H8z"/>
+                            <path fill="#e94235" d="M15 10h-3c-2.2 0-4 1.8-4 4h7v-4z"/>
+                            <path fill="#ffba00" d="M15 14h15v15H15z"/>
+                            <path fill="#00ac47" d="M37 14l-7 5.5v9L37 34c1.3 1 3 .1 3-1.5v-17c0-1.6-1.7-2.5-3-1.5z"/>
+                            <path fill="#00832d" d="M30 10H15v4h15v5.5l4-3.2V14c0-2.2-1.8-4-4-4z"/>
+                        </svg>
+                        <span class="font-montserrat font-black text-xs text-wima-navy">Google Meet • 1h de Aula</span>
+                    </div>
+
+                    <div class="relative w-full max-w-md animate-float-medium">
+                        <div class="relative bg-white text-wima-navy rounded-3xl p-6 sm:p-7 border-3 border-wima-royal hard-shadow-navy">
+
+                            <!-- Cabeçalho do Simulador -->
+                            <div class="flex items-center justify-between pb-4 mb-4 border-b-2 border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-2xl bg-indigo-50 border border-wima-royal/20 flex items-center justify-center">
+                                        <svg class="w-7 h-7" viewBox="0 0 48 48">
+                                            <path fill="#00832d" d="M26 24l7-6v12z"/>
+                                            <path fill="#0066da" d="M8 14v20c0 2.2 1.8 4 4 4h18v-9H15V14H8z"/>
+                                            <path fill="#e94235" d="M15 10h-3c-2.2 0-4 1.8-4 4h7v-4z"/>
+                                            <path fill="#ffba00" d="M15 14h15v15H15z"/>
+                                            <path fill="#00ac47" d="M37 14l-7 5.5v9L37 34c1.3 1 3 .1 3-1.5v-17c0-1.6-1.7-2.5-3-1.5z"/>
+                                            <path fill="#00832d" d="M30 10H15v4h15v5.5l4-3.2V14c0-2.2-1.8-4-4-4z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-wima-red text-white font-montserrat font-black text-[10px] uppercase tracking-wider">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                                            SALA AO VIVO • 10 ALUNOS
+                                        </span>
+                                        <h3 class="font-doublebass-clean text-xl text-wima-navy tracking-wide mt-0.5">
+                                            PRÉVIA DA TURMA
+                                        </h3>
+                                    </div>
+                                </div>
+                                <span class="font-montserrat font-extrabold text-[11px] text-wima-royal bg-indigo-50 border border-wima-royal/20 px-2.5 py-1 rounded-xl">
+                                    3 Meses
+                                </span>
+                            </div>
+
+                            <!-- Alternador rápido entre Turma 1 e Turma 2 dentro do Simulador -->
+                            <div class="grid grid-cols-2 gap-2 mb-4 bg-wima-offwhite p-1.5 rounded-2xl border border-slate-200">
+                                <button type="button" data-hero-class="1" class="hero-class-btn py-2 px-3 rounded-xl font-montserrat font-extrabold text-xs transition-all bg-wima-royal text-white shadow-sm">
+                                    Turma 1 • 01/02/27 (19h)
+                                </button>
+                                <button type="button" data-hero-class="2" class="hero-class-btn py-2 px-3 rounded-xl font-montserrat font-extrabold text-xs transition-all text-wima-navy hover:bg-white">
+                                    Turma 2 • 02/02/27 (19h30)
+                                </button>
+                            </div>
+
+                            <!-- Informações dinâmicas da turma selecionada no simulador -->
+                            <div id="hero-class-preview" class="panel-animate">
+                                <div class="grid grid-cols-2 gap-3 mb-4">
+                                    <div class="bg-wima-royal text-white rounded-2xl p-3.5">
+                                        <p class="text-[10px] font-montserrat font-bold uppercase text-indigo-200 mb-0.5">Início & Horário</p>
+                                        <p id="hero-prev-start" class="font-montserrat font-black text-xs sm:text-sm">01/02/2027 • 19h Brasília</p>
+                                        <p class="text-[10px] text-indigo-100 mt-1">Duração: 1h de aula</p>
+                                    </div>
+                                    <div class="bg-wima-offwhite border-2 border-slate-200 text-wima-navy rounded-2xl p-3.5">
+                                        <p class="text-[10px] font-montserrat font-extrabold uppercase text-wima-red mb-0.5">Vagas & Mensalidade</p>
+                                        <p class="font-montserrat font-black text-xs sm:text-sm">Máx. 10 alunos</p>
+                                        <p class="text-[10px] font-extrabold text-wima-royal mt-1">R$ 129,90/mês (3 meses)</p>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2.5 mb-4">
+                                    <div class="bg-wima-offwhite rounded-2xl rounded-tl-none p-3.5 border border-slate-200">
+                                        <p class="font-montserrat font-extrabold text-[11px] text-wima-red mb-0.5">Teacher EnglishWima • Ao Vivo</p>
+                                        <p id="hero-prev-line" class="text-xs sm:text-sm font-semibold text-slate-800">"Segunda-feira 01/02/2027 às 19h (horário de Brasília) começa nossa Turma 1 com 1h de prática ao vivo!"</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs font-montserrat font-extrabold text-wima-navy">
+                                <span class="text-wima-red">● PIX ou Boleto</span>
+                                <span class="text-wima-royal">18% OFF até 27/01</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. CARTÕES DAS DUAS TURMAS DE FEVEREIRO DE 2027
+    ========================================================= -->
+    <section id="turmas" class="py-20 lg:py-24 bg-wima-offwhite border-b border-slate-200/70 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-wima-royal text-white font-montserrat font-black text-xs uppercase tracking-widest mb-3 shadow-sm">
+                    Vagas Limitadas • 10 Alunos por Turma
+                </span>
+                <h2 class="font-doublebass-clean text-4xl sm:text-5xl lg:text-6xl text-wima-navy tracking-wide mb-4">
+                    DUAS TURMAS DO <span class="text-wima-red">CURSO BÁSICO</span>
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg font-medium">
+                    Aulas de <strong class="text-wima-navy">1 hora</strong>, <strong class="text-wima-royal">100% ao vivo via Google Meet</strong>, durante <strong class="text-wima-red">3 meses</strong>. Garanta sua vaga na campanha promocional até <strong class="text-wima-navy">27/01</strong> por <strong class="text-wima-red">R$ 129,90/mês</strong> (18% OFF).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                <!-- TURMA 1: 1º de fevereiro de 2027 (segunda-feira) às 19h horário de Brasília, 1h de aula, 10 vagas -->
+                <div class="wima-card reveal reveal-delay-1 bg-white border-3 border-wima-royal rounded-3xl p-7 sm:p-9 hard-shadow-blue flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                            <span class="px-3.5 py-1 rounded-full bg-wima-royal text-white font-montserrat font-black text-xs uppercase tracking-wider">
+                                Turma 01 • Segunda-Feira
+                            </span>
+                            <span class="px-3.5 py-1 rounded-full bg-red-50 border border-wima-red/30 text-wima-red font-montserrat font-black text-xs uppercase">
+                                10 Alunos • 1h de Aula
+                            </span>
+                        </div>
+
+                        <h3 class="font-doublebass-clean text-3xl sm:text-4xl text-wima-navy tracking-wide mb-2">
+                            INÍCIO: <span class="text-wima-red">1º DE FEVEREIRO DE 2027</span>
+                        </h3>
+                        <p class="font-montserrat font-extrabold text-base sm:text-lg text-wima-royal mb-6">
+                            Segunda-feira • Às 19h (Horário de Brasília)
+                        </p>
+
+                        <div class="space-y-3 mb-7 text-sm sm:text-base font-semibold text-slate-700 bg-wima-offwhite p-5 rounded-2xl border border-slate-200">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-slate-500">Data de início:</span>
+                                <span class="font-montserrat font-extrabold text-wima-navy">01/02/2027 (Segunda-feira)</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-slate-500">Horário:</span>
+                                <span class="font-montserrat font-extrabold text-wima-royal">19h (Horário de Brasília)</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-slate-500">Duração da aula e do curso:</span>
+                                <span class="font-montserrat font-extrabold text-wima-navy">1h de aula • 3 meses</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-slate-500">Tamanho da turma:</span>
+                                <span class="font-montserrat font-extrabold text-wima-red">10 alunos (vagas limitadas)</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
+                                <span class="text-slate-500">Mensalidade (até 27/01):</span>
+                                <span class="font-montserrat font-black text-wima-red">R$ 129,90/mês (18% OFF)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://www.asaas.com/000/c/sonv4vkf10ypb5h5" target="_blank" rel="noopener noreferrer"
+                        class="w-full py-4 px-6 rounded-2xl font-doublebass-clean text-xl sm:text-2xl tracking-wider text-white bg-wima-royal hover:bg-wima-red transition-all shadow-md flex items-center justify-center gap-2">
+                        <span>GARANTIR VAGA NA TURMA 1 (01/02 • 19H)</span>
+                        <span>→</span>
+                    </a>
+                </div>
+
+                <!-- TURMA 2: 2 de fevereiro de 2027 às 19:30h da noite, 1h de aula, 10 vagas -->
+                <div class="wima-card reveal reveal-delay-2 bg-white border-3 border-wima-red rounded-3xl p-7 sm:p-9 hard-shadow-red flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                            <span class="px-3.5 py-1 rounded-full bg-wima-red text-white font-montserrat font-black text-xs uppercase tracking-wider">
+                                Turma 02 • Terça-Feira
+                            </span>
+                            <span class="px-3.5 py-1 rounded-full bg-indigo-50 border border-wima-royal/30 text-wima-royal font-montserrat font-black text-xs uppercase">
+                                10 Alunos • 1h de Aula
+                            </span>
+                        </div>
+
+                        <h3 class="font-doublebass-clean text-3xl sm:text-4xl text-wima-navy tracking-wide mb-2">
+                            INÍCIO: <span class="text-wima-royal">2 DE FEVEREIRO DE 2027</span>
+                        </h3>
+                        <p class="font-montserrat font-extrabold text-base sm:text-lg text-wima-red mb-6">
+                            Terça-feira • Às 19h30 da noite
+                        </p>
+
+                        <div class="space-y-3 mb-7 text-sm sm:text-base font-semibold text-slate-700 bg-wima-offwhite p-5 rounded-2xl border border-slate-200">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-slate-500">Data de início:</span>
+                                <span class="font-montserrat font-extrabold text-wima-navy">02/02/2027 (Terça-feira)</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-slate-500">Horário:</span>
+                                <span class="font-montserrat font-extrabold text-wima-red">19h30 da noite</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-slate-500">Duração da aula e do curso:</span>
+                                <span class="font-montserrat font-extrabold text-wima-navy">1h de aula • 3 meses</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-slate-500">Tamanho da turma:</span>
+                                <span class="font-montserrat font-extrabold text-wima-royal">10 alunos (vagas limitadas)</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
+                                <span class="text-slate-500">Mensalidade (até 27/01):</span>
+                                <span class="font-montserrat font-black text-wima-red">R$ 129,90/mês (18% OFF)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://www.asaas.com/000/c/sonv4vkf10ypb5h5" target="_blank" rel="noopener noreferrer"
+                        class="w-full py-4 px-6 rounded-2xl font-doublebass-clean text-xl sm:text-2xl tracking-wider text-white bg-wima-red hover:bg-wima-royal transition-all shadow-md flex items-center justify-center gap-2">
+                        <span>GARANTIR VAGA NA TURMA 2 (02/02 • 19H30)</span>
+                        <span>→</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4. ESTRUTURA DO CURSO BÁSICO DE 3 MESES, MENSALIDADE E
+            SELETOR INTERATIVO DE PAGAMENTO (PIX E BOLETO)
+    ========================================================= -->
+    <section id="curso-basico" class="py-20 lg:py-28 bg-white border-b-2 border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-red-50 border border-wima-red/25 text-wima-red font-montserrat font-black text-xs uppercase tracking-widest mb-3">
+                    Plano & Condições da Campanha
+                </span>
+                <h2 class="font-doublebass-clean text-4xl sm:text-5xl lg:text-6xl text-wima-navy tracking-wide mb-4">
+                    CURSO BÁSICO DE <span class="text-wima-royal">3 MESES</span>
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg font-medium">
+                    Pagamento mensal de <strong class="text-wima-red">R$ 129,90 por mês durante os 3 meses</strong> (em vez de <span class="line-through">R$ 159,90/mês</span> — <strong class="text-wima-royal">18% OFF</strong> na campanha válida até <strong class="text-wima-navy">27/01</strong>).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Coluna Esquerda (7 cols): O que você aprende nos 3 meses do Curso Básico -->
+                <div class="lg:col-span-7 bg-wima-offwhite border-2 border-wima-royal rounded-3xl p-7 sm:p-9 hard-shadow-blue reveal">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-200">
+                        <div>
+                            <span class="text-xs font-montserrat font-black uppercase tracking-wider text-wima-red">Trilha Completa • 3 Meses</span>
+                            <h3 class="font-doublebass-clean text-3xl text-wima-navy tracking-wide mt-0.5">
+                                ESTRUTURA DO CURSO BÁSICO
+                            </h3>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-wima-royal font-montserrat font-extrabold text-xs text-wima-royal">
+                            100% Ao Vivo • Google Meet
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-7">
+                        <div class="bg-white rounded-2xl p-4 border-2 border-slate-200">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-wima-royal text-white font-montserrat font-black text-xs mb-2">MÊS 01</span>
+                            <h4 class="font-montserrat font-extrabold text-sm text-wima-navy mb-1">Fundamentos & Fala</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed font-medium">Saudações, apresentações, pronúncia essencial, números e primeiras frases ao vivo.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border-2 border-slate-200">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-wima-red text-white font-montserrat font-black text-xs mb-2">MÊS 02</span>
+                            <h4 class="font-montserrat font-extrabold text-sm text-wima-navy mb-1">Rotina & Perguntas</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed font-medium">Dia a dia, trabalho, horários, fazer e responder perguntas com segurança na turma de 10 alunos.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border-2 border-slate-200">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-wima-navy text-white font-montserrat font-black text-xs mb-2">MÊS 03</span>
+                            <h4 class="font-montserrat font-extrabold text-sm text-wima-navy mb-1">Comunicação Real</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed font-medium">Situações práticas, compreensão auditiva e diálogos fluidos para encerrar o básico com confiança.</p>
+                        </div>
+                    </div>
+
+                    <!-- Comparativo simples de valor -->
+                    <div class="bg-white rounded-2xl p-5 border-2 border-wima-red/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-montserrat font-black uppercase text-wima-red">Economia da Campanha (Até 27/01)</p>
+                            <p class="font-montserrat font-extrabold text-base sm:text-lg text-wima-navy mt-0.5">
+                                <span class="line-through text-slate-400 mr-2">R$ 159,90/mês</span>
+                                <span class="text-wima-red">R$ 129,90/mês</span>
+                                <span class="text-xs font-extrabold text-wima-royal ml-1">(18% OFF nos 3 meses)</span>
+                            </p>
+                        </div>
+                        <a href="https://www.asaas.com/000/c/sonv4vkf10ypb5h5" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl font-doublebass-clean text-lg tracking-wider text-white bg-wima-red hover:bg-wima-royal transition-colors text-center shrink-0">
+                            PAGAR COM 18% OFF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita (5 cols): Seletor Interativo de Pagamento (PIX e Boleto) -->
+                <div class="lg:col-span-5 bg-white border-3 border-wima-red rounded-3xl p-7 sm:p-8 hard-shadow-red reveal reveal-delay-1">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-50 border border-wima-royal/25 text-wima-royal font-montserrat font-black text-xs uppercase tracking-wider mb-2">
+                        Pagamento Mensal • 3 Meses
+                    </span>
+                    <h3 class="font-doublebass-clean text-3xl text-wima-navy tracking-wide mb-2">
+                        FORMAS DE <span class="text-wima-red">PAGAMENTO</span>
+                    </h3>
+                    <p class="text-slate-600 text-sm font-medium mb-5">
+                        Escolha entre <strong class="text-wima-royal">PIX</strong> ou <strong class="text-wima-red">Boleto</strong> para ver como funciona o pagamento mensal de <strong class="text-wima-navy">R$ 129,90/mês</strong> durante os 3 meses:
+                    </p>
+
+                    <!-- Botões Seletor PIX / Boleto -->
+                    <div class="grid grid-cols-2 gap-3 mb-5">
+                        <button type="button" id="btn-pay-pix" data-pay-info="pix"
+                            class="pay-info-btn py-3.5 px-4 rounded-2xl font-montserrat font-black text-sm transition-all bg-wima-royal text-white shadow-md flex items-center justify-center gap-2">
+                            <span>⚡ PIX</span>
+                        </button>
+                        <button type="button" id="btn-pay-boleto" data-pay-info="boleto"
+                            class="pay-info-btn py-3.5 px-4 rounded-2xl font-montserrat font-black text-sm transition-all bg-wima-offwhite text-wima-navy border-2 border-slate-200 hover:border-wima-red flex items-center justify-center gap-2">
+                            <span>📄 Boleto</span>
+                        </button>
+                    </div>
+
+                    <!-- Caixa de Detalhes Dinâmica do PIX ou Boleto -->
+                    <div id="payment-details-box" class="panel-animate bg-wima-offwhite rounded-2xl p-5 border-2 border-slate-200 mb-6">
+                        <!-- Preenchido via JS -->
+                    </div>
+
+                    <a href="https://www.asaas.com/000/c/sonv4vkf10ypb5h5" target="_blank" rel="noopener noreferrer"
+                        class="w-full py-3.5 px-5 rounded-2xl font-doublebass-clean text-xl tracking-wider text-white bg-wima-royal hover:bg-wima-red transition-all shadow-md flex items-center justify-center gap-2">
+                        <span>PAGAR E GARANTIR VAGA NO ASAAS →</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         5. TESTE RÁPIDO DE NIVELAMENTO & CARROSSEL DE DEPOIMENTOS
+    ========================================================= -->
+    <section id="nivelamento" class="py-20 lg:py-28 wima-white-grid border-b-2 border-slate-100 relative overflow-hidden">
+
+        <!-- Grade de 'X' decorativa -->
+        <div class="hidden md:grid grid-cols-3 gap-3 absolute top-12 right-12 text-wima-royal/30 pointer-events-none select-none font-montserrat font-black text-xl">
+            <span>✕</span><span>✕</span><span>✕</span>
+            <span>✕</span><span>✕</span><span>✕</span>
+            <span>✕</span><span>✕</span><span>✕</span>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-8 relative z-10">
+
+            <div class="text-center mb-12 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-wima-red text-white font-montserrat font-black text-xs uppercase tracking-widest mb-3 shadow-sm">
+                    ⚡ Diagnóstico Rápido • 1 Minuto
+                </span>
+                <h2 class="font-doublebass-clean text-4xl sm:text-5xl lg:text-6xl text-wima-navy tracking-wide mb-3">
+                    TESTE SEU NÍVEL PARA O <span class="text-wima-royal">CURSO BÁSICO</span>
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto font-medium">
+                    Responda 5 perguntas rápidas e veja como o Curso Básico de 3 meses se encaixa no seu ponto de partida.
+                </p>
+            </div>
+
+            <div class="bg-white border-3 border-wima-royal rounded-3xl p-6 sm:p-10 hard-shadow-navy reveal">
+
+                <div id="quiz-header" class="mb-8">
+                    <div class="flex justify-between items-center text-xs sm:text-sm font-montserrat font-extrabold text-wima-navy mb-2">
+                        <span id="quiz-step-label">Pergunta 1 de 5</span>
+                        <span id="quiz-progress-text" class="px-2.5 py-0.5 rounded-full bg-wima-royal text-white">20%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                        <div id="quiz-progress-bar" class="h-full bg-wima-red transition-all duration-500 rounded-full" style="width: 20%;"></div>
+                    </div>
+                </div>
+
+                <div id="quiz-body">
+                    <h3 id="quiz-question" class="font-montserrat font-extrabold text-lg sm:text-2xl text-wima-navy mb-6 leading-snug">
+                        Carregando pergunta...
+                    </h3>
+                    <div id="quiz-options" class="grid grid-cols-1 gap-3.5"></div>
+                </div>
+
+                <div id="quiz-result" class="hidden text-center py-4 panel-animate">
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-wima-red text-white text-4xl mb-5 shadow-lg">
+                        🎯
+                    </div>
+                    <p class="text-wima-royal font-montserrat font-black uppercase tracking-widest text-xs mb-1">Diagnóstico EnglishWima</p>
+                    <h3 id="result-title" class="font-doublebass-clean text-3xl sm:text-4xl text-wima-navy tracking-wide mb-3">
+                        CURSO BÁSICO (3 MESES)
+                    </h3>
+                    <p id="result-description" class="text-slate-600 text-base max-w-xl mx-auto leading-relaxed mb-8 font-medium"></p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="https://www.asaas.com/000/c/sonv4vkf10ypb5h5" target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-8 py-4 rounded-2xl font-doublebass-clean text-xl tracking-wider text-white bg-wima-red hover:bg-wima-royal transition-all shadow-lg flex items-center justify-center gap-2">
+                            <span>GARANTIR MINHA VAGA AGORA</span>
+                        </a>
+                        <a id="quiz-whatsapp-btn" href="https://wa.me/559292076375" target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-6 py-4 rounded-2xl font-montserrat font-extrabold text-sm text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-md flex items-center justify-center gap-2">
+                            <span>Tirar Dúvidas no WhatsApp</span>
+                        </a>
+                        <button id="quiz-restart-btn" type="button" class="w-full sm:w-auto px-6 py-4 rounded-2xl font-montserrat font-extrabold text-sm text-wima-navy bg-wima-offwhite hover:bg-slate-200 border-2 border-slate-200 transition-all">
+                            Refazer Teste
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS EM CARROSSEL -->
+    <section id="depoimentos" class="py-20 lg:py-24 bg-wima-offwhite border-b border-slate-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-indigo-100 text-wima-royal font-montserrat font-black text-xs uppercase tracking-widest mb-3">
+                    Experiência dos Alunos
+                </span>
+                <h2 class="font-doublebass-clean text-4xl sm:text-5xl lg:text-6xl text-wima-navy tracking-wide mb-3">
+                    DEPOIMENTOS <span class="text-wima-red">ENGLISHWIMA</span>
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg font-medium">
+                    Veja como as aulas ao vivo pelo Google Meet ajudam quem começa do básico.
+                </p>
+            </div>
+
+            <div class="relative bg-white rounded-3xl p-6 sm:p-12 border-2 border-wima-royal hard-shadow-red reveal">
+                <div id="testimonial-slide" class="min-h-[190px] flex flex-col justify-between transition-opacity duration-300"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 mt-8 pt-6 border-t border-slate-100">
+                    <div id="testimonial-dots" class="flex items-center gap-2"></div>
+
+                    <div class="flex items-center gap-3">
+                        <button id="prev-testimonial" type="button" aria-label="Depoimento anterior" class="w-11 h-11 rounded-xl bg-wima-offwhite border-2 border-slate-200 flex items-center justify-center text-wima-navy hover:bg-wima-royal hover:text-white hover:border-wima-royal transition-colors">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <button id="next-testimonial" type="button" aria-label="Próximo depoimento" class="w-11 h-11 rounded-xl bg-wima-offwhite border-2 border-slate-200 flex items-center justify-center text-wima-navy hover:bg-wima-royal hover:text-white hover:border-wima-royal transition-colors">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         6. FORMULÁRIO COMPLETO DE INSCRIÇÃO + CONTATOS OFICIAIS
+    ========================================================= -->
+    <section id="inscricao" class="py-20 lg:py-28 wima-white-grid relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+
+            <div class="bg-white rounded-[2.5rem] p-6 sm:p-12 lg:p-14 border-3 border-wima-royal hard-shadow-navy reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                    <!-- Coluna Esquerda: Resumo da Campanha & Canais Oficiais -->
+                    <div class="lg:col-span-6">
+                        <div class="inline-block px-4 py-1.5 rounded-full bg-wima-red text-white font-montserrat font-black text-xs uppercase tracking-widest mb-4">
+                            Campanha Válida Até 27/01 • 18% OFF
+                        </div>
+                        <h2 class="font-doublebass-clean text-4xl sm:text-5xl lg:text-6xl text-wima-navy leading-[0.98] tracking-wide mb-4">
+                            GARANTA SUA VAGA NO <span class="text-wima-red">CURSO BÁSICO</span>
+                        </h2>
+                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6 font-medium">
+                            Curso de <strong>3 meses</strong> por <strong class="text-wima-red">R$ 129,90/mês</strong> (em vez de R$ 159,90/mês), com pagamento mensal via <strong>PIX</strong> ou <strong>Boleto</strong>, aulas de <strong>1h ao vivo no Google Meet</strong> e turmas de <strong>10 alunos</strong>.
+                        </p>
+
+                        <div class="space-y-4">
+                            <!-- WhatsApp (92) 9207-6375 -->
+                            <a href="https://wa.me/559292076375?text=Ol%C3%A1%20EnglishWima!%20Quero%20garantir%20minha%20vaga%20na%20campanha%20do%20Curso%20B%C3%A1sico%20(R%24%20129%2C90%2Fm%C3%AAs%20por%203%20meses)."
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="flex items-center gap-4 p-4 rounded-2xl bg-wima-offwhite hover:bg-indigo-50 border-2 border-wima-royal/25 hover:border-wima-royal transition-all group">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-montserrat font-extrabold text-wima-red uppercase">WhatsApp Oficial da Escola</p>
+                                    <p class="font-montserrat font-black text-base sm:text-lg text-wima-navy">(92) 9207-6375</p>
+                                </div>
+                            </a>
+
+                            <!-- E-mail contato.englishwima@gmail.com com botão de copiar -->
+                            <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-wima-offwhite border-2 border-wima-royal/25">
+                                <a href="mailto:contato.englishwima@gmail.com" class="flex items-center gap-4 min-w-0">
+                                    <div class="w-12 h-12 rounded-xl bg-wima-royal text-white flex items-center justify-center shrink-0 shadow-md">
+                                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <div class="truncate">
+                                        <p class="text-xs font-montserrat font-extrabold text-wima-royal uppercase">E-mail de Atendimento</p>
+                                        <p class="font-montserrat font-extrabold text-sm sm:text-base text-wima-navy truncate">contato.englishwima@gmail.com</p>
+                                    </div>
+                                </a>
+                                <button id="copy-email-btn" type="button" class="px-3.5 py-2 rounded-xl bg-wima-navy hover:bg-wima-red text-xs font-montserrat font-extrabold text-white shrink-0 transition-colors shadow-sm">
+                                    Copiar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita: Formulário de Inscrição -->
+                    <div class="lg:col-span-6">
+                        <div class="bg-wima-offwhite rounded-3xl p-6 sm:p-8 border-2 border-wima-red hard-shadow-red">
+
+                            <form id="enrollment-form" novalidate class="space-y-4">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <h3 class="font-doublebass-clean text-3xl text-wima-navy tracking-wide">
+                                        FICHA DE <span class="text-wima-red">INSCRIÇÃO</span>
+                                    </h3>
+                                    <span class="px-3 py-1 rounded-full bg-wima-royal text-white font-montserrat font-black text-xs">
+                                        R$ 129,90/mês • 3 meses
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <label for="student-name" class="block text-xs font-montserrat font-extrabold uppercase tracking-wider text-wima-navy mb-1">Nome Completo *</label>
+                                    <input type="text" id="student-name" name="name" placeholder="Ex: Lucas Almeida" required
+                                        class="w-full px-4 py-3.5 rounded-xl bg-white border-2 border-slate-200 focus:border-wima-royal outline-none transition-all text-sm font-semibold text-wima-navy">
+                                    <p id="error-name" class="hidden text-xs text-wima-red font-bold mt-1">Digite seu nome completo para continuar.</p>
+                                </div>
+
+                                <div>
+                                    <label for="student-phone" class="block text-xs font-montserrat font-extrabold uppercase tracking-wider text-wima-navy mb-1">WhatsApp com DDD *</label>
+                                    <input type="tel" id="student-phone" name="phone" placeholder="Ex: (92) 99999-9999" required
+                                        class="w-full px-4 py-3.5 rounded-xl bg-white border-2 border-slate-200 focus:border-wima-royal outline-none transition-all text-sm font-semibold text-wima-navy">
+                                    <p id="error-phone" class="hidden text-xs text-wima-red font-bold mt-1">Informe um número de WhatsApp válido.</p>
+                                </div>
+
+                                <!-- Seleção da Turma (Turma 1: 01/02/2027 às 19h Brasília ou Turma 2: 02/02/2027 às 19h30) -->
+                                <div>
+                                    <label for="student-class" class="block text-xs font-montserrat font-extrabold uppercase tracking-wider text-wima-navy mb-1">Escolha Sua Turma (1h de Aula • 10 Alunos)</label>
+                                    <select id="student-class" name="class"
+                                        class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-wima-royal outline-none transition-all text-sm font-bold text-wima-navy bg-white">
+                                        <option value="Turma 1 — Início 01/02/2027 (Segunda-feira) às 19h Brasília">Turma 1 — 01/02/2027 (Segunda) às 19h (Horário de Brasília)</option>
+                                        <option value="Turma 2 — Início 02/02/2027 (Terça-feira) às 19h30">Turma 2 — 02/02/2027 (Terça) às 19h30 da noite</option>
+                                    </select>
+                                </div>
+
+                                <!-- Seleção da Forma de Pagamento (PIX ou Boleto) -->
+                                <div>
+                                    <span class="block text-xs font-montserrat font-extrabold uppercase tracking-wider text-wima-navy mb-1.5">Forma de Pagamento Mensal (R$ 129,90/mês)</span>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="paymentMethod" value="PIX" checked class="sr-only peer">
+                                            <div class="py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-wima-navy peer-checked:border-wima-royal peer-checked:bg-wima-royal peer-checked:text-white font-montserrat font-extrabold text-sm text-center transition-all">
+                                                ⚡ PIX Mensal
+                                            </div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="paymentMethod" value="Boleto" class="sr-only peer">
+                                            <div class="py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-wima-navy peer-checked:border-wima-red peer-checked:bg-wima-red peer-checked:text-white font-montserrat font-extrabold text-sm text-center transition-all">
+                                                📄 Boleto Mensal
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="w-full mt-2 py-4 px-6 rounded-2xl font-doublebass-clean text-2xl tracking-wider text-white bg-wima-red hover:bg-wima-royal shadow-lg transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3">
+                                    <span>IR PARA PAGAMENTO E GARANTIR VAGA!</span>
+                                </button>
+                            </form>
+
+                            <!-- Confirmação com Confetes e Redirecionamento Direto para o Asaas -->
+                            <div id="form-success" class="hidden text-center py-6 panel-animate">
+                                <div class="w-20 h-20 rounded-full bg-wima-royal text-white flex items-center justify-center mx-auto mb-4 text-4xl shadow-lg animate-bounce">
+                                    🎉
+                                </div>
+                                <h3 class="font-doublebass-clean text-3xl text-wima-navy tracking-wide mb-2">
+                                    VAGA PRÉ-RESERVADA!
+                                </h3>
+                                <p id="success-summary" class="text-slate-600 text-sm leading-relaxed mb-6 font-medium"></p>
+
+                                <div class="flex flex-col gap-3 mb-5">
+                                    <a href="https://www.asaas.com/000/c/sonv4vkf10ypb5h5" target="_blank" rel="noopener noreferrer"
+                                       class="w-full py-4 px-5 rounded-xl font-doublebass-clean text-xl tracking-wider text-white bg-wima-red hover:bg-wima-royal transition-colors flex items-center justify-center gap-2 shadow-lg">
+                                        <span>CONCLUIR PAGAMENTO NO ASAAS AGORA →</span>
+                                    </a>
+                                    <a id="direct-whatsapp-link" href="https://wa.me/559292076375" target="_blank" rel="noopener noreferrer"
+                                       class="w-full py-3 px-5 rounded-xl font-montserrat font-extrabold text-xs text-white bg-emerald-600 hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2 shadow-sm">
+                                        <span>Enviar Comprovante / Dados no WhatsApp (92) 9207-6375</span>
+                                    </a>
+                                    <a id="direct-email-link" href="mailto:contato.englishwima@gmail.com"
+                                       class="w-full py-2.5 px-5 rounded-xl font-montserrat font-bold text-xs text-wima-navy bg-white border border-slate-200 hover:bg-slate-100 transition-colors">
+                                        Enviar também por E-mail (contato.englishwima@gmail.com)
+                                    </a>
+                                </div>
+
+                                <button id="reset-form-btn" type="button" class="text-xs font-montserrat font-extrabold text-wima-red underline">
+                                    Editar dados da inscrição
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         7. RODAPÉ COM LOGO OFICIAL, CAMPANHA E CONTATOS
+    ========================================================= -->
+    <footer class="bg-white text-wima-navy pt-14 pb-10 border-t-4 border-wima-royal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-200">
+
+                <div>
+                    <a href="#inicio" class="inline-block mb-3" aria-label="EnglishWima">
+                        <svg class="h-12 w-auto" viewBox="0 0 250 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g fill="#EA1D25">
+                                <path d="M12 10H38V17H21V24H35V31H21V39H39V46H12V10Z" transform="rotate(-1.5 25 28)"/>
+                                <path d="M43 11H51L64 31V10H72V47H64L51 26V47H43V11Z" transform="rotate(1 57 28)"/>
+                                <path d="M98 10C103 10 107 12 109 15L103 20C101 18 99 17 97 17C91 17 87 21 87 28C87 35 91 39 97 39C101 39 103 37 104 34H96V27H112V46H105L104 42C102 45 99 47 95 47C85 47 78 39 78 28C78 17 86 10 98 10Z" transform="rotate(-1 95 28)"/>
+                                <path d="M117 9H126V39H142V46H117V9Z" transform="rotate(1.5 129 28)"/>
+                                <path d="M146 10H155V46H146V10Z" transform="rotate(-1 150 28)"/>
+                                <path d="M174 10C180 10 185 12 188 15L182 21C180 19 177 17 174 17C170 17 168 19 168 21C168 23 170 24 176 26C184 28 189 31 189 37C189 43 183 47 174 47C167 47 162 45 159 41L165 35C167 38 171 40 175 40C178 40 180 38 180 36C180 34 178 33 172 31C164 29 160 26 160 20C160 14 166 10 174 10Z" transform="rotate(1 174 28)"/>
+                                <path d="M194 10H203V24H217V10H226V46H217V31H203V46H194V10Z" transform="rotate(-1.5 210 28)"/>
+                            </g>
+                            <g fill="#EA1D25">
+                                <path d="M68 52H77L82 75L88 53H95L101 75L106 52H115L106 89H98L91.5 67L85 89H77L68 52Z" transform="rotate(-1 91 70)"/>
+                                <path d="M120 53H129V88H120V53Z" transform="rotate(1.5 124 70)"/>
+                                <path d="M135 53H144L153 71L162 53H171V88H162V67L153 83L144 67V88H135V53Z" transform="rotate(-1 153 70)"/>
+                                <path d="M189 52H198L211 88H202L199.5 80H187.5L185 88H176L189 52ZM190 73H197L193.5 61L190 73Z" transform="rotate(1 193 70)"/>
+                            </g>
+                        </svg>
+                    </a>
+                    <p class="text-sm text-slate-600 leading-relaxed max-w-xs font-medium">
+                        Curso Básico de Inglês Online (3 meses) • 100% Ao Vivo via Google Meet • R$ 129,90/mês (18% OFF) até 27/01.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-doublebass-clean text-xl tracking-wider text-wima-royal mb-4">TURMAS DE FEVEREIRO/2027</h4>
+                    <ul class="space-y-2 text-sm font-bold text-slate-700">
+                        <li>📅 Turma 1: <strong class="text-wima-navy">01/02/2027 (Seg) às 19h Brasília</strong> • 1h • 10 alunos</li>
+                        <li>📅 Turma 2: <strong class="text-wima-navy">02/02/2027 (Ter) às 19h30</strong> • 1h • 10 alunos</li>
+                        <li>💳 Pagamento: <strong class="text-wima-royal">PIX</strong> ou <strong class="text-wima-red">Boleto</strong> mensal</li>
+                        <li>⏳ Campanha promocional até: <strong class="text-wima-red">27/01</strong></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-doublebass-clean text-xl tracking-wider text-wima-royal mb-4">CONTATO OFICIAL</h4>
+                    <ul class="space-y-2.5 text-sm font-medium text-slate-700">
+                        <li>
+                            📱 WhatsApp:
+                            <a href="https://wa.me/559292076375" target="_blank" rel="noopener noreferrer" class="text-wima-red font-extrabold hover:underline">
+                                (92) 9207-6375
+                            </a>
+                        </li>
+                        <li>
+                            ✉️ E-mail:
+                            <a href="mailto:contato.englishwima@gmail.com" class="text-wima-royal font-extrabold hover:underline">
+                                contato.englishwima@gmail.com
+                            </a>
+                        </li>
+                        <li>🎥 Aulas ao vivo no <strong class="text-wima-navy">Google Meet</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bold text-slate-500">
+                <p>&copy; 2026–2027 EnglishWima. Todos os direitos reservados.</p>
+                <p class="text-wima-navy">Curso Básico • 3 Meses • R$ 129,90/mês (18% OFF) • PIX ou Boleto</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         8. BOTÃO FLUTUANTE DO WHATSAPP (92) 9207-6375
+    ========================================================= -->
+    <a href="https://wa.me/559292076375?text=Ol%C3%A1%20EnglishWima!%20Tenho%20interesse%20nas%20turmas%20do%20Curso%20B%C3%A1sico%20(R%24%20129%2C90%2Fm%C3%AAs%20por%203%20meses%20-%20campanha%20at%C3%A9%2027%2F01)."
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Falar com a EnglishWima no WhatsApp (92) 9207-6375"
+       class="fixed bottom-6 right-6 z-50 group flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl border-2 border-white transform hover:scale-105 transition-all duration-300">
+        <span class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-25 pointer-events-none"></span>
+
+        <svg class="w-7 h-7 fill-current relative z-10" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+        </svg>
+        <div class="hidden sm:flex flex-col text-left leading-tight relative z-10">
+            <span class="text-[10px] font-montserrat font-bold uppercase opacity-95">WhatsApp</span>
+            <span class="font-montserrat font-extrabold text-sm">(92) 9207-6375</span>
+        </div>
+    </a>
+
+    <!-- =========================================================
+         JAVASCRIPT INTERATIVO
+    ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                /* 1. NAVBAR & MENU MOBILE */
+                const navbar = document.getElementById('navbar');
+                const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                const iconOpen = document.getElementById('menu-icon-open');
+                const iconClose = document.getElementById('menu-icon-close');
+                const mobileLinks = document.querySelectorAll('.mobile-link');
+
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 30) {
+                        navbar.classList.add('navbar-scrolled', 'py-2.5');
+                        navbar.classList.remove('py-3.5');
+                    } else {
+                        navbar.classList.remove('navbar-scrolled', 'py-2.5');
+                        navbar.classList.add('py-3.5');
+                    }
+                });
+
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    mobileMenu.classList.toggle('hidden');
+                    iconOpen.classList.toggle('hidden', isHidden);
+                    iconClose.classList.toggle('hidden', !isHidden);
+                });
+
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        iconOpen.classList.remove('hidden');
+                        iconClose.classList.add('hidden');
+                    });
+                });
+
+                /* 2. CONTADOR REGRESSIVO DINÂMICO ATÉ O ENCERRAMENTO EM 27/01 */
+                function getNext27JanDeadline() {
+                    const now = new Date();
+                    let targetYear = now.getFullYear();
+                    // 27 de janeiro às 23:59:59 (mês 0 = janeiro)
+                    let deadline = new Date(targetYear, 0, 27, 23, 59, 59);
+                    if (now > deadline) {
+                        deadline = new Date(targetYear + 1, 0, 27, 23, 59, 59);
+                    }
+                    return deadline;
+                }
+
+                const deadline = getNext27JanDeadline();
+                const cdDays = document.getElementById('cd-days');
+                const cdHours = document.getElementById('cd-hours');
+                const cdMins = document.getElementById('cd-mins');
+                const cdSecs = document.getElementById('cd-secs');
+
+                function updateCountdown() {
+                    const diff = Math.max(0, deadline.getTime() - Date.now());
+                    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                    const m = Math.floor((diff / (1000 * 60)) % 60);
+                    const s = Math.floor((diff / 1000) % 60);
+
+                    cdDays.textContent = String(d).padStart(2, '0');
+                    cdHours.textContent = String(h).padStart(2, '0');
+                    cdMins.textContent = String(m).padStart(2, '0');
+                    cdSecs.textContent = String(s).padStart(2, '0');
+                }
+                updateCountdown();
+                setInterval(updateCountdown, 1000);
+
+                /* 3. EFEITO TYPEWRITER DA CAMPANHA */
+                const phrases = [
+                    "R$ 129,90/MÊS (18% OFF)",
+                    "CURSO BÁSICO • 3 MESES",
+                    "01/02/27 (19H BR) & 02/02/27 (19H30)",
+                    "PIX OU BOLETO • ATÉ 27/01"
+                ];
+                const typewriterEl = document.getElementById('typewriter-text');
+                let phraseIdx = 0;
+                let charIdx = phrases[0].length;
+                let deleting = true;
+
+                function typeEffect() {
+                    const current = phrases[phraseIdx];
+                    if (deleting) {
+                        charIdx--;
+                        typewriterEl.textContent = current.substring(0, charIdx);
+                    } else {
+                        charIdx++;
+                        typewriterEl.textContent = current.substring(0, charIdx);
+                    }
+
+                    let delay = deleting ? 40 : 75;
+                    if (!deleting && charIdx === current.length) {
+                        delay = 2100;
+                        deleting = true;
+                    } else if (deleting && charIdx === 0) {
+                        deleting = false;
+                        phraseIdx = (phraseIdx + 1) % phrases.length;
+                        delay = 300;
+                    }
+                    setTimeout(typeEffect, delay);
+                }
+                setTimeout(typeEffect, 1700);
+
+                /* 4. ALTERNADOR NO SIMULADOR DO HERO ENTRE TURMA 1 E TURMA 2 */
+                const heroClassBtns = document.querySelectorAll('.hero-class-btn');
+                const heroPrevStart = document.getElementById('hero-prev-start');
+                const heroPrevLine = document.getElementById('hero-prev-line');
+                const heroClassPreview = document.getElementById('hero-class-preview');
+
+                const heroClassInfo = {
+                    '1': {
+                        start: '01/02/2027 • 19h Brasília',
+                        line: '"Turma 1 inicia segunda-feira 1º de fevereiro de 2027 às 19h (horário de Brasília), com 1h de aula ao vivo para 10 alunos!"'
+                    },
+                    '2': {
+                        start: '02/02/2027 • 19h30 Noite',
+                        line: '"Turma 2 inicia terça-feira 2 de fevereiro de 2027 às 19h30 da noite, com 1h de aula ao vivo para 10 alunos!"'
+                    }
+                };
+
+                heroClassBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.dataset.heroClass;
+                        heroClassBtns.forEach(b => {
+                            b.classList.remove('bg-wima-royal', 'text-white', 'shadow-sm');
+                            b.classList.add('text-wima-navy', 'hover:bg-white');
+                        });
+                        btn.classList.add('bg-wima-royal', 'text-white', 'shadow-sm');
+                        btn.classList.remove('text-wima-navy', 'hover:bg-white');
+
+                        heroClassPreview.classList.remove('panel-animate');
+                        void heroClassPreview.offsetWidth;
+                        heroClassPreview.classList.add('panel-animate');
+                        heroPrevStart.textContent = heroClassInfo[id].start;
+                        heroPrevLine.textContent = heroClassInfo[id].line;
+                    });
+                });
+
+                /* 5. SCROLL REVEAL */
+                const revealEls = document.querySelectorAll('.reveal');
+                const revealObserver = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                revealEls.forEach(el => revealObserver.observe(el));
+
+                /* 6. SELETOR INTERATIVO DE PAGAMENTO (PIX E BOLETO) */
+                const payDetailsBox = document.getElementById('payment-details-box');
+                const payInfoBtns = document.querySelectorAll('.pay-info-btn');
+                let activePayMethod = 'PIX';
+
+                const paymentDetails = {
+                    pix: {
+                        badge: 'Pagamento Mensal via PIX',
+                        title: 'R$ 129,90/mês durante os 3 meses',
+                        bullets: [
+                            'Mensalidade promocional de R$ 129,90 (18% OFF sobre R$ 159,90/mês) válida para inscrições até 27/01.',
+                            'Pagamento mensal via PIX diretamente no checkout oficial Asaas.',
+                            'Confirmação rápida da sua vaga na Turma 1 (01/02) ou Turma 2 (02/02).'
+                        ]
+                    },
+                    boleto: {
+                        badge: 'Pagamento Mensal via Boleto',
+                        title: 'R$ 129,90/mês durante os 3 meses',
+                        bullets: [
+                            'Parcela mensal de R$ 129,90 por mês durante os 3 meses do curso (18% OFF garantido até 27/01).',
+                            'Emissão do boleto bancário diretamente pelo checkout oficial Asaas.',
+                            'Suporte direto da EnglishWima pelo WhatsApp (92) 9207-6375.'
+                        ]
+                    }
+                };
+
+                function renderPayDetails(key) {
+                    const info = paymentDetails[key];
+                    activePayMethod = key === 'pix' ? 'PIX' : 'Boleto';
+                    payDetailsBox.classList.remove('panel-animate');
+                    void payDetailsBox.offsetWidth;
+                    payDetailsBox.classList.add('panel-animate');
+
+                    payDetailsBox.innerHTML = `
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-montserrat font-black uppercase text-wima-royal">${info.badge}</span>
+                            <span class="px-2 py-0.5 rounded-md bg-red-100 text-wima-red font-montserrat font-black text-[10px]">18% OFF</span>
+                        </div>
+                        <p class="font-montserrat font-extrabold text-base text-wima-navy mb-3">${info.title}</p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700 font-medium">
+                            ${info.bullets.map(b => `
+                                <li class="flex items-start gap-2">
+                                    <span class="text-wima-red font-black">✓</span>
+                                    <span>${b}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    `;
+                }
+
+                renderPayDetails('pix');
+
+                payInfoBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const key = btn.dataset.payInfo;
+                        payInfoBtns.forEach(b => {
+                            b.classList.remove('bg-wima-royal', 'bg-wima-red', 'text-white', 'shadow-md');
+                            b.classList.add('bg-wima-offwhite', 'text-wima-navy', 'border-2', 'border-slate-200');
+                        });
+                        if (key === 'pix') {
+                            btn.classList.add('bg-wima-royal', 'text-white', 'shadow-md');
+                        } else {
+                            btn.classList.add('bg-wima-red', 'text-white', 'shadow-md');
+                        }
+                        btn.classList.remove('bg-wima-offwhite', 'text-wima-navy', 'border-2', 'border-slate-200');
+                        renderPayDetails(key);
+                    });
+                });
+
+                /* 7. REFERÊNCIA DO SELECT DE TURMA NO FORMULÁRIO */
+                const classSelect = document.getElementById('student-class');
+
+                /* 8. TESTE RÁPIDO DE NIVELAMENTO (5 PERGUNTAS) */
+                const quizQuestions = [
+                    {
+                        question: "1. Você já estudou inglês antes ou vai começar do zero absoluto no Curso Básico?",
+                        options: [
+                            { text: "A) Vou começar do zero absoluto!", points: 1 },
+                            { text: "B) Sei apenas algumas palavras soltas.", points: 2 },
+                            { text: "C) Já vi o básico, mas quero reforçar com prática ao vivo.", points: 3 }
+                        ]
+                    },
+                    {
+                        question: "2. Como você se sente falando inglês em voz alta numa turma de até 10 alunos?",
+                        options: [
+                            { text: "A) Tenho vergonha, mas quero perder o medo aos poucos.", points: 1 },
+                            { text: "B) Falo pouco, com receio de errar a pronúncia.", points: 2 },
+                            { text: "C) Quero falar mais e ganhar confiança nas aulas de 1h.", points: 3 }
+                        ]
+                    },
+                    {
+                        question: "3. Qual frase você já reconhece sem precisar traduzir palavra por palavra?",
+                        options: [
+                            { text: "A) Nenhuma ainda — estou começando agora.", points: 1 },
+                            { text: "B) 'What is your name?' e 'Nice to meet you.'", points: 2 },
+                            { text: "C) 'I study English online three months.'", points: 3 }
+                        ]
+                    },
+                    {
+                        question: "4. Qual turma de fevereiro de 2027 combina melhor com sua rotina?",
+                        options: [
+                            { text: "A) Turma 1: 01/02/2027 (Segunda) às 19h (horário de Brasília).", points: 2 },
+                            { text: "B) Turma 2: 02/02/2027 (Terça) às 19h30 da noite.", points: 2 },
+                            { text: "C) Qualquer uma das duas (ambas têm 1h de aula ao vivo).", points: 2 }
+                        ]
+                    },
+                    {
+                        question: "5. O que mais importa para você nos próximos 3 meses de curso?",
+                        options: [
+                            { text: "A) Aulas ao vivo pelo Google Meet sem sair de casa.", points: 2 },
+                            { text: "B) Mensalidade acessível de R$ 129,90/mês (18% OFF até 27/01).", points: 2 },
+                            { text: "C) Evoluir passo a passo no Curso Básico com acompanhamento.", points: 3 }
+                        ]
+                    }
+                ];
+
+                let currentQ = 0;
+                let score = 0;
+                const quizHeader = document.getElementById('quiz-header');
+                const quizBody = document.getElementById('quiz-body');
+                const quizResult = document.getElementById('quiz-result');
+                const quizStepLabel = document.getElementById('quiz-step-label');
+                const quizProgressText = document.getElementById('quiz-progress-text');
+                const quizProgressBar = document.getElementById('quiz-progress-bar');
+                const quizQuestionEl = document.getElementById('quiz-question');
+                const quizOptionsEl = document.getElementById('quiz-options');
+
+                function renderQuiz() {
+                    const q = quizQuestions[currentQ];
+                    const pct = Math.round(((currentQ + 1) / quizQuestions.length) * 100);
+                    quizStepLabel.textContent = `Pergunta ${currentQ + 1} de ${quizQuestions.length}`;
+                    quizProgressText.textContent = `${pct}%`;
+                    quizProgressBar.style.width = `${pct}%`;
+                    quizQuestionEl.textContent = q.question;
+                    quizOptionsEl.innerHTML = '';
+
+                    q.options.forEach(opt => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = "w-full text-left p-4 sm:p-5 rounded-2xl bg-wima-offwhite hover:bg-wima-royal border-2 border-slate-200 hover:border-wima-royal text-wima-navy hover:text-white font-montserrat font-bold text-sm sm:text-base transition-all flex items-center justify-between";
+                        btn.innerHTML = `<span>${opt.text}</span><span class="font-black">→</span>`;
+                        btn.addEventListener('click', () => {
+                            score += opt.points;
+                            currentQ++;
+                            if (currentQ < quizQuestions.length) renderQuiz();
+                            else showQuizResult();
+                        });
+                        quizOptionsEl.appendChild(btn);
+                    });
+                }
+
+                function showQuizResult() {
+                    quizHeader.classList.add('hidden');
+                    quizBody.classList.add('hidden');
+                    quizResult.classList.remove('hidden');
+
+                    const titleEl = document.getElementById('result-title');
+                    const descEl = document.getElementById('result-description');
+                    const waBtn = document.getElementById('quiz-whatsapp-btn');
+
+                    const diagTitle = "CURSO BÁSICO ONLINE (3 MESES • R$ 129,90/MÊS)";
+                    titleEl.textContent = diagTitle;
+                    descEl.textContent = `Seu perfil (${score} pts) encaixa perfeitamente no nosso Curso Básico de 3 meses, com aulas de 1h ao vivo pelo Google Meet para turmas de até 10 alunos e 18% OFF (R$ 129,90/mês no PIX ou Boleto) para inscrições até 27/01.`;
+
+                    const waText = encodeURIComponent(
+                        `Olá EnglishWima! Fiz o Teste de Nível no site e quero informações sobre o *Curso Básico de 3 meses* (R$ 129,90/mês com 18% OFF até 27/01, PIX ou Boleto).`
+                    );
+                    waBtn.href = `https://wa.me/559292076375?text=${waText}`;
+                }
+
+                document.getElementById('quiz-restart-btn').addEventListener('click', () => {
+                    currentQ = 0;
+                    score = 0;
+                    quizResult.classList.add('hidden');
+                    quizHeader.classList.remove('hidden');
+                    quizBody.classList.remove('hidden');
+                    renderQuiz();
+                });
+
+                renderQuiz();
+
+                /* 9. CARROSSEL DE DEPOIMENTOS */
+                const testimonials = [
+                    {
+                        name: "Fernanda Ribeiro",
+                        role: "Aluna • Curso Básico Online (3 Meses)",
+                        initials: "FR",
+                        bg: "bg-wima-red",
+                        quote: "Estudar ao vivo pelo Google Meet com turma reduzida deixa a gente muito mais à vontade para falar. A mensalidade cabe no orçamento e o ritmo é excelente!"
+                    },
+                    {
+                        name: "Bruno Cavalcante",
+                        role: "Aluno • Aulas em Casa via Google Meet",
+                        initials: "BC",
+                        bg: "bg-wima-royal",
+                        quote: "Comecei do básico sem enrolação. As aulas de 1 hora são bem focadas e práticas, perfeitas para quem trabalha ou estuda à noite."
+                    },
+                    {
+                        name: "Patrícia Lima",
+                        role: "Aluna • Turma Online EnglishWima",
+                        initials: "PL",
+                        bg: "bg-wima-navy",
+                        quote: "A facilidade de pagar mensalmente e tirar dúvidas na hora com o professor faz toda diferença para manter o foco durante os meses do curso."
+                    }
+                ];
+
+                let slideIdx = 0;
+                const slideEl = document.getElementById('testimonial-slide');
+                const dotsEl = document.getElementById('testimonial-dots');
+
+                function renderSlide(i) {
+                    const t = testimonials[i];
+                    slideEl.style.opacity = 0;
+                    setTimeout(() => {
+                        slideEl.innerHTML = `
+                            <div>
+                                <div class="text-wima-red text-xl mb-3">★★★★★</div>
+                                <p class="font-montserrat font-bold text-lg sm:text-2xl text-wima-navy leading-relaxed mb-6">
+                                    "${t.quote}"
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl ${t.bg} text-white font-doublebass-clean text-xl flex items-center justify-center shadow-md">
+                                    ${t.initials}
+                                </div>
+                                <div>
+                                    <h4 class="font-montserrat font-extrabold text-base text-wima-navy">${t.name}</h4>
+                                    <p class="text-xs sm:text-sm text-slate-500 font-bold">${t.role}</p>
+                                </div>
+                            </div>
+                        `;
+                        slideEl.style.opacity = 1;
+                    }, 180);
+
+                    dotsEl.innerHTML = testimonials.map((_, idx) => `
+                        <button type="button" aria-label="Depoimento ${idx + 1}" data-dot="${idx}" class="h-2.5 rounded-full transition-all ${idx === i ? 'w-8 bg-wima-red' : 'w-2.5 bg-slate-300'}"></button>
+                    `).join('');
+
+                    dotsEl.querySelectorAll('button').forEach(dot => {
+                        dot.addEventListener('click', () => {
+                            slideIdx = Number(dot.dataset.dot);
+                            renderSlide(slideIdx);
+                        });
+                    });
+                }
+
+                document.getElementById('prev-testimonial').addEventListener('click', () => {
+                    slideIdx = (slideIdx - 1 + testimonials.length) % testimonials.length;
+                    renderSlide(slideIdx);
+                });
+
+                document.getElementById('next-testimonial').addEventListener('click', () => {
+                    slideIdx = (slideIdx + 1) % testimonials.length;
+                    renderSlide(slideIdx);
+                });
+
+                renderSlide(0);
+                setInterval(() => {
+                    slideIdx = (slideIdx + 1) % testimonials.length;
+                    renderSlide(slideIdx);
+                }, 6000);
+
+                /* 10. COPIAR E-MAIL OFICIAL */
+                const copyEmailBtn = document.getElementById('copy-email-btn');
+                copyEmailBtn.addEventListener('click', () => {
+                    const emailStr = 'contato.englishwima@gmail.com';
+                    const temp = document.createElement('input');
+                    temp.value = emailStr;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+
+                    copyEmailBtn.textContent = 'Copiado! ✓';
+                    copyEmailBtn.classList.remove('bg-wima-navy');
+                    copyEmailBtn.classList.add('bg-emerald-600');
+                    setTimeout(() => {
+                        copyEmailBtn.textContent = 'Copiar';
+                        copyEmailBtn.classList.remove('bg-emerald-600');
+                        copyEmailBtn.classList.add('bg-wima-navy');
+                    }, 2200);
+                });
+
+                /* 11. FORMULÁRIO DE INSCRIÇÃO + MÁSCARA + CONFETES + WHATSAPP */
+                const form = document.getElementById('enrollment-form');
+                const formSuccess = document.getElementById('form-success');
+                const nameInput = document.getElementById('student-name');
+                const phoneInput = document.getElementById('student-phone');
+                const errorName = document.getElementById('error-name');
+                const errorPhone = document.getElementById('error-phone');
+
+                phoneInput.addEventListener('input', (e) => {
+                    let digits = e.target.value.replace(/\D/g, '').slice(0, 11);
+                    if (digits.length > 6) {
+                        e.target.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+                    } else if (digits.length > 2) {
+                        e.target.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+                    } else if (digits.length > 0) {
+                        e.target.value = `(${digits}`;
+                    }
+                });
+
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    let ok = true;
+
+                    if (nameInput.value.trim().length < 3) {
+                        errorName.classList.remove('hidden');
+                        ok = false;
+                    } else {
+                        errorName.classList.add('hidden');
+                    }
+
+                    if (phoneInput.value.replace(/\D/g, '').length < 10) {
+                        errorPhone.classList.remove('hidden');
+                        ok = false;
+                    } else {
+                        errorPhone.classList.add('hidden');
+                    }
+
+                    if (!ok) return;
+
+                    const name = nameInput.value.trim();
+                    const phone = phoneInput.value.trim();
+                    const selectedClass = classSelect.value;
+                    const paymentRadio = document.querySelector('input[name="paymentMethod"]:checked');
+                    const payment = paymentRadio ? paymentRadio.value : 'PIX';
+
+                    const summaryText =
+                        `Olá EnglishWima! Quero me inscrever na campanha (até 27/01 - 18% OFF):\n` +
+                        `• Nome: ${name}\n` +
+                        `• WhatsApp: ${phone}\n` +
+                        `• Curso: Curso Básico Online (3 meses • 1h de aula • 10 alunos)\n` +
+                        `• Turma: ${selectedClass}\n` +
+                        `• Valor: R$ 129,90/mês durante os 3 meses (de R$ 159,90/mês)\n` +
+                        `• Pagamento mensal: ${payment}`;
+
+                    document.getElementById('success-summary').textContent =
+                        `${name}, sua pré-reserva na ${selectedClass} (${payment} mensal de R$ 129,90/mês por 3 meses) está pronta! Estamos abrindo o checkout oficial do Asaas para concluir o pagamento.`;
+
+                    document.getElementById('direct-whatsapp-link').href =
+                        `https://wa.me/559292076375?text=${encodeURIComponent(summaryText)}`;
+
+                    document.getElementById('direct-email-link').href =
+                        `mailto:contato.englishwima@gmail.com?subject=${encodeURIComponent('Inscrição Curso Básico - ' + name)}&body=${encodeURIComponent(summaryText)}`;
+
+                    form.classList.add('hidden');
+                    formSuccess.classList.remove('hidden');
+                    launchConfetti();
+
+                    // Abre o checkout do Asaas automaticamente após preencher a ficha
+                    window.open('https://www.asaas.com/000/c/sonv4vkf10ypb5h5', '_blank', 'noopener,noreferrer');
+                });
+
+                document.getElementById('reset-form-btn').addEventListener('click', () => {
+                    form.reset();
+                    formSuccess.classList.add('hidden');
+                    form.classList.remove('hidden');
+                });
+
+                /* 12. CONFETES COM AS CORES VERMELHO, AZUL ROYAL, BRANCO E MARINHO */
+                function launchConfetti() {
+                    const canvas = document.getElementById('confetti-canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+
+                    const palette = ['#EA1D25', '#1D00A8', '#FFFFFF', '#10006B'];
+                    const particles = Array.from({ length: 120 }, () => ({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height - canvas.height,
+                        w: Math.random() * 10 + 6,
+                        h: Math.random() * 6 + 4,
+                        color: palette[Math.floor(Math.random() * palette.length)],
+                        vy: Math.random() * 4 + 3,
+                        vx: Math.random() * 4 - 2,
+                        angle: Math.random() * 360,
+                        spin: Math.random() * 8 - 4
+                    }));
+
+                    let step = 0;
+                    function tick() {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        step++;
+                        particles.forEach(p => {
+                            p.y += p.vy;
+                            p.x += p.vx;
+                            p.angle += p.spin;
+                            ctx.save();
+                            ctx.translate(p.x, p.y);
+                            ctx.rotate((p.angle * Math.PI) / 180);
+                            ctx.fillStyle = p.color;
+                            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                            ctx.restore();
+                        });
+                        if (step < 150) requestAnimationFrame(tick);
+                        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    }
+                    tick();
+                }
+            } catch (err) {
+                // Evita que falhas pontuais quebrem o restante da página
+                console.error('Erro na inicialização interativa:', err);
+            }
+        });
+    </script>
+</body>
+</html>
